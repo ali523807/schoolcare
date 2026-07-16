@@ -1,0 +1,5 @@
+@extends('school.layouts.app')
+@section('title','Audit Log')
+@section('content')
+<div class="dashboard-heading"><div><h1>Activity Audit</h1><p>Security-sensitive activity across {{ $school->name }}.</p></div></div><section class="panel"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Time</th><th>Action</th><th>Actor</th><th>Subject</th><th>IP Address</th><th>Details</th></tr></thead><tbody>@forelse($logs as $log)<tr><td>{{ $log->created_at->format('d M Y, h:i A') }}</td><td><strong>{{ str($log->action)->replace('.',' ')->title() }}</strong></td><td>#{{ $log->actor_id ?? 'System' }}</td><td>{{ class_basename($log->subject_type ?? '') }} #{{ $log->subject_id }}</td><td>{{ $log->ip_address }}</td><td><small>{{ collect($log->metadata)->map(fn($value,$key)=>"$key: $value")->join(', ') }}</small></td></tr>@empty<tr><td colspan="6" class="text-center text-secondary py-5">No activity recorded yet.</td></tr>@endforelse</tbody></table></div>{{ $logs->links() }}</section>
+@endsection

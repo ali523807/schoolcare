@@ -1,0 +1,31 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+    --schoolcare-primary: #5b3df5;
+    --schoolcare-primary-dark: #3f27d8;
+    --schoolcare-sidebar: #111342;
+    --schoolcare-canvas: #f7f8fc;
+    --schoolcare-text: #171b36;
+    --schoolcare-muted: #6f7691;
+    --bs-primary: var(--schoolcare-primary);
+    --bs-primary-rgb: 91, 61, 245;
+    --bs-body-font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --bs-body-color: var(--schoolcare-text);
+    --bs-body-bg: var(--schoolcare-canvas);
+    --bs-border-radius: 0.75rem;
+    --bs-border-radius-lg: 1rem;
+}
+
+body {
+    min-height: 100vh;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--schoolcare-primary);
+    --bs-btn-border-color: var(--schoolcare-primary);
+    --bs-btn-hover-bg: var(--schoolcare-primary-dark);
+    --bs-btn-hover-border-color: var(--schoolcare-primary-dark);
+    --bs-btn-active-bg: var(--schoolcare-primary-dark);
+    --bs-btn-active-border-color: var(--schoolcare-primary-dark);
+}

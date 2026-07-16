@@ -1,0 +1,5 @@
+@extends('auth.layout')
+@section('title','Choose New Password')
+@section('content')
+<div class="mb-4"><span class="auth-label">SECURE RESET</span><h2>Choose a new password</h2></div><form method="POST" action="{{ route('password.update') }}">@csrf<input type="hidden" name="school_slug" value="{{ $school }}"><input type="hidden" name="token" value="{{ $token }}"><div class="mb-3"><label class="form-label" for="email">Email address</label><input class="form-control" type="email" id="email" name="email" value="{{ old('email',$email) }}" required></div><div class="mb-3"><label class="form-label" for="password">New password</label><input class="form-control" type="password" id="password" name="password" required></div><div class="mb-4"><label class="form-label" for="password_confirmation">Confirm password</label><input class="form-control" type="password" id="password_confirmation" name="password_confirmation" required></div><button class="btn btn-primary w-100">Update Password</button></form>
+@endsection
