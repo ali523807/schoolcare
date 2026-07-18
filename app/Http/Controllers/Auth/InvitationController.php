@@ -11,6 +11,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rules\Password;
 
 class InvitationController extends Controller
 {
@@ -21,7 +22,7 @@ class InvitationController extends Controller
 
     public function store(Request $request, TenantContext $context, string $school, string $token): RedirectResponse
     {
-        $validated = $request->validate(['password' => ['required', 'confirmed', 'min:8']]);
+        $validated = $request->validate(['password' => ['required', 'confirmed', Password::defaults()]]);
         $invitation = $this->invitation($token);
         $user = User::query()->updateOrCreate(['email' => $invitation->email], ['name' => $invitation->name, 'department_id' => $invitation->department_id, 'role' => $invitation->role, 'status' => 'active', 'password' => $validated['password']]);
         $invitation->update(['accepted_at' => now()]);

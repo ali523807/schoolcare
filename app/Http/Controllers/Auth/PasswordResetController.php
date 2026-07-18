@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password;
 
 class PasswordResetController extends Controller
 {
@@ -47,7 +48,7 @@ class PasswordResetController extends Controller
 
     public function update(Request $request, TenantContext $context): RedirectResponse
     {
-        $validated = $request->validate(['school_slug' => ['required'], 'email' => ['required', 'email'], 'token' => ['required'], 'password' => ['required', 'confirmed', 'min:8']]);
+        $validated = $request->validate(['school_slug' => ['required'], 'email' => ['required', 'email'], 'token' => ['required'], 'password' => ['required', 'confirmed', Password::defaults()]]);
         $tenant = Tenant::query()->where('slug', Str::slug($validated['school_slug']))->where('status', 'active')->firstOrFail();
         $record = DB::table('password_reset_tokens')->where('tenant_id', $tenant->id)->where('email', strtolower($validated['email']))->first();
 

@@ -7,13 +7,14 @@ use App\Http\Controllers\Controller;
 use App\Models\Ticket;
 use App\Tenancy\TenantContext;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
 class DashboardController extends Controller
 {
-    public function __invoke(TenantContext $context): View
+    public function __invoke(Request $request, TenantContext $context): View
     {
-        $tickets = Ticket::query();
+        $tickets = Ticket::query()->visibleTo($request->user());
         $total = (clone $tickets)->count();
         $statusCounts = (clone $tickets)
             ->selectRaw('status, COUNT(*) as aggregate')

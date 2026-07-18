@@ -7,6 +7,7 @@ use App\Tenancy\BelongsToTenant;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -51,6 +52,9 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'mfa_secret' => 'encrypted',
+            'mfa_recovery_codes' => 'encrypted:array',
+            'mfa_confirmed_at' => 'datetime',
         ];
     }
 
@@ -67,5 +71,16 @@ class User extends Authenticatable
     public function department(): BelongsTo
     {
         return $this->belongsTo(Department::class);
+    }
+
+    public function guardedStudents(): BelongsToMany
+    {
+        return $this->belongsToMany(Student::class, 'guardian_student', 'guardian_id', 'student_id')
+            ->withPivot(['relationship', 'is_primary', 'can_submit_tickets'])->withTimestamps();
+    }
+
+    public function safeguardingParticipations(): HasMany
+    {
+        return $this->hasMany(TicketParticipant::class);
     }
 }

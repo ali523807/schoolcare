@@ -10,7 +10,16 @@ class TicketComment extends Model
 {
     use BelongsToTenant;
 
-    protected $fillable = ['ticket_id', 'user_id', 'body', 'is_internal'];
+    protected $fillable = ['ticket_id', 'user_id', 'body', 'is_internal', 'visibility'];
+
+    protected static function booted(): void
+    {
+        static::creating(function (TicketComment $comment): void {
+            if (! $comment->isDirty('visibility')) {
+                $comment->visibility = $comment->is_internal ? 'internal' : 'public';
+            }
+        });
+    }
 
     protected function casts(): array
     {

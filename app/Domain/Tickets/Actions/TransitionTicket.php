@@ -4,6 +4,7 @@ namespace App\Domain\Tickets\Actions;
 
 use App\Domain\Tickets\Enums\TicketStatus;
 use App\Domain\Tickets\Exceptions\InvalidTicketTransition;
+use App\Domain\Tickets\Services\TicketNotifier;
 use App\Models\Ticket;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -18,7 +19,7 @@ class TransitionTicket
             throw InvalidTicketTransition::from($currentStatus, $nextStatus);
         }
 
-        return DB::transaction(function () use ($ticket, $currentStatus, $nextStatus, $actor, $reason): Ticket {
+        $transitioned = DB::transaction(function () use ($ticket, $currentStatus, $nextStatus, $actor, $reason): Ticket {
             $ticket->forceFill([
                 'status' => $nextStatus,
                 'resolved_at' => $nextStatus === TicketStatus::Resolved ? now() : $ticket->resolved_at,
@@ -34,5 +35,9 @@ class TransitionTicket
 
             return $ticket->refresh();
         });
+
+        app(TicketNotifier::class)->transitioned($transitioned->loadMissing(['requester', 'assignee']), $actor);
+
+        return $transitioned;
     }
 }

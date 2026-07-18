@@ -1,0 +1,6 @@
+@extends('school.layouts.app')
+@section('title', 'Notifications')
+@section('content')
+<div class="dashboard-heading"><div><h1>Notifications</h1><p>Ticket updates that require your attention.</p></div><form method="POST" action="{{ route('school.notifications.read-all',$school->slug) }}">@csrf @method('PATCH')<button class="btn btn-outline-primary">Mark all as read</button></form></div>
+<section class="panel">@forelse($notifications as $notification)<a class="d-flex gap-3 align-items-start border-bottom py-3 text-decoration-none text-body {{ $notification->read_at ? '' : 'fw-semibold' }}" href="{{ route('school.notifications.read',[$school->slug,$notification->id]) }}"><span class="user-avatar"><i class="bi bi-bell"></i></span><div><div>{{ $notification->data['message'] }}</div><small class="text-secondary">{{ $notification->created_at->diffForHumans() }} · {{ $notification->data['ticket_number'] }}</small></div>@if(!$notification->read_at)<span class="badge text-bg-primary ms-auto">New</span>@endif</a>@empty<div class="dashboard-empty"><i class="bi bi-bell"></i><h3>No notifications</h3><p>Ticket updates will appear here.</p></div>@endforelse<div class="mt-3">{{ $notifications->links() }}</div></section>
+@endsection
